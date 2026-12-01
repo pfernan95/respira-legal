@@ -61,13 +61,47 @@ export default {
   juniper: {
     slug: "juniper",
     h1: "Juniper and cedar pollen allergy",
+    // Search Console (Sep–Nov 2026): this page is found through juniper
+    // queries («juniper season», «juniper allergy», «when do cedar trees
+    // pollinate»), while the app ranks for «cedar fever» in the App Store.
+    // The title and the section below name both.
+    title: "Cedar fever: mountain cedar and juniper pollen — Respira",
     lead: "Mountain cedar — a juniper, despite the name — is the reason central Texas has a pollen season in December and January, when most of the country has none. Local counts during a cedar event are among the highest recorded for any pollen anywhere in the United States.",
-    metaDescription: "Mountain cedar (a juniper) pollinates December to February in central Texas; other junipers run into spring elsewhere. Track your local season with Respira.",
+    metaDescription: "Cedar fever is the allergic reaction to mountain cedar (Ashe juniper) pollen in Texas, from mid-December to March. Track your local level with Respira.",
     symptoms:
       "Associated with intense rhinitis and conjunctivitis during release events, which can be short and severe rather than a long gentle season.",
     where:
       "Central Texas above all, plus the Southwest, the Great Basin and the Rocky Mountain states. Junipers are also very widely planted as landscaping across the West.",
-    season: "December to February for mountain cedar; spring elsewhere.",
+    season: "Mid-December to early March for mountain cedar in central Texas, peaking in mid-January; spring elsewhere.",
+    // Every sentence here comes from the two AgriLife Today articles listed
+    // in `sources`, read on 1 Dec 2026. Keep "some people also run a slight
+    // fever": AgriLife says so, so "it causes no fever" would be wrong.
+    extraSections: [
+      {
+        id: "cedar-fever",
+        h2: "What is cedar fever?",
+        paragraphs: [
+          "“Cedar fever” is what Texans call the allergic reaction to the pollen of mountain cedar. Despite the name, it isn’t a flu or a virus. And mountain cedar isn’t a true cedar either: in Texas it is the Ashe juniper, which is why Respira and most pollen forecasts list it as juniper.",
+          "The symptoms Texas A&M AgriLife lists include fatigue, a sore throat, a runny nose, a partial loss of smell, itchy and watery eyes and sneezing. Some people also run a slight fever.",
+          "The trees typically begin releasing pollen in mid-December. Pollen production peaks in mid-January and tapers off toward the beginning of March. Only male trees release pollen, and it is worst in the Hill Country west of Interstate 35, where Ashe juniper is the dominant canopy alongside oaks.",
+          "Releases are often set off by a cold front. The air turns dry and windy and the pressure changes quickly, and the pollen cones open all at once.",
+        ],
+        sources: [
+          {
+            name: "Texas A&M AgriLife Today, “Cedar fever season begins in Texas” (11 Dec 2024)",
+            url: "https://agrilifetoday.tamu.edu/2024/12/11/cedar-fever-season-begins-in-texas-2/",
+          },
+          {
+            name: "Texas A&M AgriLife Today, “What is cedar fever?” (28 Dec 2020)",
+            url: "https://agrilifetoday.tamu.edu/2020/12/28/what-is-cedar-fever-experts-explain-texas-winter-irritant/",
+          },
+        ],
+        faq: {
+          q: "What is cedar fever?",
+          a: "Cedar fever is the allergic reaction to the pollen of mountain cedar, which in Texas is the Ashe juniper. It isn’t a flu or a virus. The trees typically release pollen from mid-December, with a peak in mid-January, tapering off toward early March, and it is worst in the Hill Country west of Interstate 35.",
+        },
+      },
+    ],
   },
   elm: {
     slug: "elm",
