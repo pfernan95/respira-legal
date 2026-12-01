@@ -54,7 +54,7 @@ Pollen data for Spain and the rest of Europe comes from the CAMS atmospheric mod
 - [Oak](https://respiraapp.fit/en/allergy-oak)
 - [Birch](https://respiraapp.fit/en/allergy-birch)
 - [Maple](https://respiraapp.fit/en/allergy-maple)
-- [Juniper and cedar](https://respiraapp.fit/en/allergy-juniper)
+- [Juniper and cedar](https://respiraapp.fit/en/allergy-juniper): what cedar fever is (the allergic reaction to mountain cedar, the Ashe juniper, in central Texas), its season from mid-December to early March with a mid-January peak, and the Hill Country west of I-35, from Texas A&M AgriLife.
 - [Elm](https://respiraapp.fit/en/allergy-elm)
 - [Ash](https://respiraapp.fit/en/allergy-ash)
 - [Cottonwood and poplar](https://respiraapp.fit/en/allergy-cottonwood)

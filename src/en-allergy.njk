@@ -9,7 +9,7 @@ pagination:
 permalink: "en/allergy-{{ info.slug }}.html"
 ogType: article
 eleventyComputed:
-  title: "{{ info.h1 }}: symptoms & season — Respira"
+  title: "{% if info.title %}{{ info.title }}{% else %}{{ info.h1 }}: symptoms & season — Respira{% endif %}"
   ogTitle: "{{ info.h1 }}: symptoms & season"
   description: "{{ info.metaDescription }}"
 ---
@@ -22,6 +22,20 @@ eleventyComputed:
     <h1>{{ info.h1 }}</h1>
     <p>{{ info.lead }}</p>
   </header>
+
+  {#- Optional sections a species needs and the others don't (juniper: "What
+      is cedar fever?"). Each one is sourced and adds its own FAQ entry. -#}
+  {%- for extra in info.extraSections or [] %}
+  <section class="section flow" aria-labelledby="{{ extra.id }}">
+    <h2 id="{{ extra.id }}">{{ extra.h2 }}</h2>
+    {%- for para in extra.paragraphs %}
+    <p>{{ para }}</p>
+    {%- endfor %}
+    {%- if extra.sources %}
+    <p class="fine-print">Sources: {% for src in extra.sources %}<a href="{{ src.url }}" rel="noopener">{{ src.name }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+    {%- endif %}
+  </section>
+  {%- endfor %}
 
   <section class="section" aria-labelledby="season">
     <h2 id="season">Season</h2>
@@ -86,6 +100,13 @@ eleventyComputed:
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {%- for extra in info.extraSections or [] %}{% if extra.faq %}
+        {
+          "@type": "Question",
+          "name": {{ extra.faq.q | dump | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ extra.faq.a | dump | safe }} }
+        },
+        {%- endif %}{% endfor %}
         {
           "@type": "Question",
           "name": {{ ("What are the symptoms of " + (info.h1 | lower) + "?") | dump | safe }},
