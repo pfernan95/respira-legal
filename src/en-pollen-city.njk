@@ -26,7 +26,19 @@ eleventyComputed:
     default listing, so Apple Ads' CPP attribution and the ragweed-specific
     screenshots reach whoever lands here already primed for that allergen. -#}
 {%- set RAGWEED_BELT = ["minneapolis", "chicago", "kansas-city", "st-louis", "indianapolis", "cincinnati"] -%}
-{%- set storeUrl = "https://apps.apple.com/us/app/respira-alergia-al-polen/id6759206565?ppid=297c89b8-6ad1-4572-b93a-c84cee6f5ffa" if city.slug in RAGWEED_BELT else "https://apps.apple.com/app/6759206565" -%}
+{#- Central Texas cities route through the mountain cedar CPP (RESPIRA_US_CEDAR,
+    approved 2 Dec 2026) during cedar season, December to February: its
+    screenshots are Austin and juniper. The site rebuilds daily, so the link
+    switches back on 1 March by itself. -#}
+{%- set CEDAR_CITIES = ["austin", "san-antonio", "dallas", "houston"] -%}
+{%- set cedarSeason = monthIdx == 11 or monthIdx == 0 or monthIdx == 1 -%}
+{%- if city.slug in CEDAR_CITIES and cedarSeason -%}
+{%- set storeUrl = "https://apps.apple.com/app/apple-store/id6759206565?ppid=422bdbd0-fefd-4c52-b609-519fed1d0d7a&pt=128525298&ct=web-pollen-" + city.slug + "&mt=8" -%}
+{%- elif city.slug in RAGWEED_BELT -%}
+{%- set storeUrl = "https://apps.apple.com/us/app/respira-alergia-al-polen/id6759206565?ppid=297c89b8-6ad1-4572-b93a-c84cee6f5ffa" -%}
+{%- else -%}
+{%- set storeUrl = "https://apps.apple.com/app/6759206565" -%}
+{%- endif -%}
 
 {#- Build this city's rows: species that actually occur here, ranked by peak. -#}
 {%- set rows = [] -%}
