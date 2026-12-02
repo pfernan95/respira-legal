@@ -17,6 +17,8 @@ export default {
   ragweed: {
     slug: "ragweed",
     h1: "Ragweed allergy",
+    // The "Ragweed 2026" custom product page in App Store Connect.
+    appStoreUrl: "https://apps.apple.com/us/app/respira-alergia-al-polen/id6759206565?ppid=297c89b8-6ad1-4572-b93a-c84cee6f5ffa",
     lead: "Ragweed is the defining allergen of the American fall. A single plant can release a billion grains of pollen in a season, and that pollen travels — it has been found hundreds of miles out to sea. For much of the eastern and midwestern United States it is the reason late summer is harder than spring.",
     metaDescription: "Ragweed season runs August to the first frost, peaking in September, when a single plant can release a billion grains of pollen. Track it with Respira.",
     symptoms:
@@ -66,6 +68,9 @@ export default {
     // pollinate»), while the app ranks for «cedar fever» in the App Store.
     // The title and the section below name both.
     title: "Cedar fever: mountain cedar and juniper pollen — Respira",
+    // RESPIRA_US_CEDAR custom product page (approved 2 Dec 2026), with an App
+    // Store Connect campaign token so its downloads show up in App Analytics.
+    appStoreUrl: "https://apps.apple.com/app/apple-store/id6759206565?ppid=422bdbd0-fefd-4c52-b609-519fed1d0d7a&pt=128525298&ct=web-allergy-juniper&mt=8",
     lead: "Mountain cedar — a juniper, despite the name — is the reason central Texas has a pollen season in December and January, when most of the country has none. Local counts during a cedar event are among the highest recorded for any pollen anywhere in the United States.",
     metaDescription: "Cedar fever is the allergic reaction to mountain cedar (Ashe juniper) pollen in Texas, from mid-December to March. Track your local level with Respira.",
     symptoms:
