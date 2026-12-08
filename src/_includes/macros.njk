@@ -228,11 +228,13 @@
    españolas y cambiar el orden de los parámetros los rompió a los seis —160
    páginas con el h2 y el texto intercambiados. Sin `L` la insignia sale en
    español, que es lo correcto para las 164 rutas que ya existían. #}
-{% macro ctaApp(titulo, texto, L) %}
+{#- `href` va detrás de `L` y se pasa por nombre (`href=…`), por la misma razón:
+    los llamantes que no lo pasan siguen igual y van a la ficha principal. -#}
+{% macro ctaApp(titulo, texto, L, href) %}
 <div class="cta-app">
   <h2>{{ titulo }}</h2>
   <p class="text-secondary">{{ texto }}</p>
-  {{ storeBadge(L or i18nWebEs) }}
+  {{ storeBadge(L or i18nWebEs, href) }}
 </div>
 {% endmacro %}
 

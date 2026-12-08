@@ -23,8 +23,11 @@ function findChromium() {
   const root = process.env.PLAYWRIGHT_BROWSERS_PATH || '/opt/pw-browsers';
   if (!fs.existsSync(root)) return undefined; // let playwright find its own
   for (const d of fs.readdirSync(root).filter(d => /^chromium-\d+$/.test(d)).sort().reverse()) {
-    const bin = path.join(root, d, 'chrome-linux', 'chrome');
-    if (fs.existsSync(bin)) return bin;
+    // Newer Playwright revisions ship chrome-linux64.
+    for (const sub of ['chrome-linux', 'chrome-linux64']) {
+      const bin = path.join(root, d, sub, 'chrome');
+      if (fs.existsSync(bin)) return bin;
+    }
   }
   return undefined;
 }

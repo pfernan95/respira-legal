@@ -195,8 +195,17 @@ eleventyComputed:
   </section>
   {%- endif %}
 
+  {#- Páginas personalizadas de la App Store (src/_data/storePages.js), todo el año:
+      la del ciprés para /alergia-cipres y la de los árboles para el abedul y el aliso. -#}
+  {%- if info.slug == "cipres" -%}
+  {%- set storeUrl = storePages.url.cypress("web-alergia-" + info.slug) -%}
+  {%- elif info.slug == "abedul" or info.slug == "aliso" -%}
+  {%- set storeUrl = storePages.url.trees("web-alergia-" + info.slug) -%}
+  {%- else -%}
+  {%- set storeUrl = none -%}
+  {%- endif %}
   <section class="section">
-    {{ m.ctaApp("Sigue tu polen día a día", "Respira te muestra el nivel de cada tipo de polen en tu ubicación, la previsión y un diario de síntomas. Gratis, para iPhone.") }}
+    {{ m.ctaApp("Sigue tu polen día a día", "Respira te muestra el nivel de cada tipo de polen en tu ubicación, la previsión y un diario de síntomas. Gratis, para iPhone.", href=storeUrl) }}
   </section>
 
 </main>
