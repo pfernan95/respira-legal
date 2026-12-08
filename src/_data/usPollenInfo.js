@@ -40,6 +40,8 @@ export default {
   },
   birch: {
     slug: "birch",
+    // RESPIRA_EU_TREES custom product page (ppid in storePages.js), approved 8 Dec 2026.
+    appStoreUrl: "https://apps.apple.com/app/apple-store/id6759206565?ppid=e4dd87ce-afdc-4794-8c44-fe572163c488&pt=128525298&ct=web-allergy-birch&mt=8",
     h1: "Birch pollen allergy",
     lead: "Birch is a potent early-spring tree allergen and one of the best-studied, because its major protein is the reference point for a whole family of cross-reactions. In the United States it matters most in the northern tier and at altitude.",
     metaDescription: "Birch pollen season runs March to May, later the further north you go. Its major allergen anchors a whole family of cross-reactions. Track it with Respira.",
@@ -165,6 +167,8 @@ export default {
   },
   alder: {
     slug: "alder",
+    // RESPIRA_EU_TREES custom product page (ppid in storePages.js), approved 8 Dec 2026.
+    appStoreUrl: "https://apps.apple.com/app/apple-store/id6759206565?ppid=e4dd87ce-afdc-4794-8c44-fe572163c488&pt=128525298&ct=web-allergy-alder&mt=8",
     h1: "Alder pollen allergy",
     lead: "Alder is among the first pollens of the year, opening the season in the depths of winter before most trees have stirred. It belongs to the same family as birch, and the two cross-react.",
     metaDescription: "Alder pollen season runs January to April, earliest on the Pacific Coast — one of the first pollens of the year. Track daily levels with Respira.",

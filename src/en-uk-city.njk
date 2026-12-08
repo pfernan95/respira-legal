@@ -114,7 +114,12 @@ eleventyComputed:
   <section class="section" aria-labelledby="app">
     <h2 id="app">Track pollen where you are</h2>
     <p>This page is rebuilt once a day for {{ city.name }}. Respira shows the level for your own location, a five-day forecast, alerts the morning your allergen crosses your threshold, and a symptom diary you can export as a PDF for your GP or allergy specialist.</p>
-    {{ m.storeBadge(i18nWeb.en) }}
+    {#- February to May: the alder, birch and hazel custom product page
+        (src/_data/storePages.js). In the app, UK and Irish alder runs February
+        to April and birch April to June. The site rebuilds daily, so the link
+        goes back to the default listing on 1 June by itself. -#}
+    {%- set treeSeason = build.month >= 1 and build.month <= 4 -%}
+    {{ m.storeBadge(i18nWeb.en, storePages.url.trees("web-pollen-" + city.slug) if treeSeason else none) }}
     {%- if build.nowIso >= "2026-12-11" %}
     <p>Kleenex Your Pollen Pal closed on 11 December 2026: <a href="/en/kleenex-pollen-pal-alternatives">the UK pollen apps that replace it</a>.</p>
     {%- else %}

@@ -183,8 +183,16 @@ eleventyComputed:
     <p style="margin-block-start: var(--sp-4)"><a href="/mapa-polen-espana">Ver todas las ciudades →</a></p>
   </section>
 
+  {#- De enero a marzo, la página personalizada del ciprés (src/_data/storePages.js).
+      Solo en la zona mediterránea de la app, que es donde estima el ciprés: la zona
+      atlántica es lat ≥ 43° y Galicia (lat ≥ 41,8° y lon ≤ −6,7°), como en
+      resolveClimateZone() de respira-app. La web se reconstruye a diario, así que
+      el 1 de abril el enlace vuelve solo a la ficha principal. -#}
+  {%- set zonaAtlantica = ciudad.lat >= 43 or (ciudad.lat >= 41.8 and ciudad.lon <= -6.7) -%}
+  {%- set temporadaCipres = build.month <= 2 -%}
+  {%- set storeUrl = storePages.url.cypress("web-polen-" + ciudad.slug) if (temporadaCipres and not zonaAtlantica) else none %}
   <section class="section">
-    {{ m.ctaApp("Llévate el dato en el bolsillo", "Respira muestra los niveles de tu ubicación, la previsión y un diario de síntomas. Gratis, para iPhone.") }}
+    {{ m.ctaApp("Llévate el dato en el bolsillo", "Respira muestra los niveles de tu ubicación, la previsión y un diario de síntomas. Gratis, para iPhone.", href=storeUrl) }}
   </section>
 
 </main>

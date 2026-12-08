@@ -10,6 +10,11 @@ ogTitle: "Respira｜スギ・ヒノキの飛散予報と症状日記"
 description: "スギ・ヒノキ・イネ科花粉の飛散予報を、住んでいる地域で毎日確認できるiPhoneアプリ。環境省の観測データをもとにした花粉カレンダー、5日間の予報、症状と薬の記録に対応。基本無料です。"
 ---
 {%- import "macros.njk" as m -%}
+{#- From January to April, the sugi and hinoki custom product page
+    (src/_data/storePages.js): in the app sugi peaks in March and hinoki in
+    April. The site rebuilds daily, so from 1 May the links go back to the
+    default listing by themselves. -#}
+{%- set sugiStoreUrl = storePages.url.sugi("web-ja-sugi") if build.month <= 3 else none -%}
 {#- Season rows: the app's own (constants/seasonalCalendar.ts on the Japan
     release), built from the Ministry of the Environment's measured counts.
     jp_central is below 37°N (Kanto to Kyushu, Hokuriku included), jp_north
@@ -37,7 +42,7 @@ description: "スギ・ヒノキ・イネ科花粉の飛散予報を、住んで
         <h1><span class="phrase">スギ・ヒノキ花粉の</span><span class="phrase">飛散予報を</span><span class="phrase">毎日チェック</span></h1>
         <p>Respiraは、スギ・ヒノキ・イネ科花粉の飛散の多さを地域ごとに毎日表示するiPhoneアプリです。登録した花粉だけを表示し、症状や薬も記録できます。</p>
         <div class="hero-cta">
-          {{ m.storeBadge(i18nWeb.ja) }}
+          {{ m.storeBadge(i18nWeb.ja, sugiStoreUrl) }}
           <span class="hero-cta-note">{{ i18nWeb.ja.badge.lead }}</span>
         </div>
       </div>
@@ -161,7 +166,7 @@ description: "スギ・ヒノキ・イネ科花粉の飛散予報を、住んで
   </section>
 
   <section class="section">
-    {{ m.ctaApp("Respiraをダウンロード", "スギ・ヒノキ・イネ科の飛散予報、花粉カレンダー、症状日記。基本無料、iPhone対応です。", i18nWeb.ja) }}
+    {{ m.ctaApp("Respiraをダウンロード", "スギ・ヒノキ・イネ科の飛散予報、花粉カレンダー、症状日記。基本無料、iPhone対応です。", i18nWeb.ja, href=sugiStoreUrl) }}
   </section>
 
   <p class="fine-print">Respiraは情報提供のためのツールです。医師の診断や助言に代わるものではありません。</p>
