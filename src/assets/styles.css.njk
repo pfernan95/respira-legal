@@ -449,6 +449,21 @@ eleventyExcludeFromCollections: true
   .cr-pollen h3 { font-family: var(--font-display); font-size: var(--fs-2); }
   .cr-pollen h4 { font-size: var(--fs-0); font-weight: 600; }
   .sources-list { padding-inline-start: var(--sp-5); font-size: var(--fs--1); color: var(--text-secondary); }
+  /* ¿Alergia o resfriado? (/alergia-o-resfriado, /en/allergy-or-cold, /ja/kafunsho-kaze):
+     one chip row per question, the result in its own panel, and a three-column
+     table short enough to read at phone width without scrolling. */
+  .quiz { gap: var(--sp-5); }
+  button.btn { font: inherit; cursor: pointer; min-block-size: 44px; background: var(--bg); }
+  .btn.btn-primary { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; font-weight: 600; }
+  .btn.btn-primary:hover { background: var(--primary-dark); opacity: .9; }
+  .aoc-missing { border-inline-start: 3px solid var(--level-high); padding-inline-start: var(--sp-3); }
+  .aoc-result { margin-block-start: var(--sp-5); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
+  .aoc-result[hidden], .aoc-result [hidden], .aoc-missing[hidden] { display: none; }
+  .aoc-result h3 { font-family: var(--font-display); font-size: var(--fs-2); }
+  .aoc-result h4 { font-size: var(--fs-0); font-weight: 600; }
+  .aoc-result:focus { outline: none; }
+  .compare.aoc-compare { min-inline-size: 0; }
+  .aoc-compare tbody th { inline-size: 36%; }
 
   /* Calidad del aire */
   .aqi-block { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); align-items: end; }
