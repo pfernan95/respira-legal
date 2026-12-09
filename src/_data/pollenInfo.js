@@ -93,22 +93,32 @@ export default {
   // sources listed in `fuentes`, read on 24 Nov 2026.
   cypress: {
     slug: "cipres",
-    h1: "Alergia al ciprés y la arizónica",
-    title: "Alergia al ciprés y la arizónica: temporada y síntomas",
+    h1: "Alergia a las cupresáceas (ciprés y arizónica)",
+    // «Cupresáceas» is the cypress term Spain searches most (about 6,000 a
+    // month in February, Google Ads volume, 9 Dec 2026), so it leads the title.
+    title: "Cupresáceas (ciprés y arizónica): alergia y temporada",
     estimado: true,
     calRows: ["cypress", "arizona_cypress"],
     lead: "El ciprés y la arizónica son de la misma familia, las cupresáceas, y polinizan en invierno. Según la Comunidad de Madrid, en invierno su polen es el más frecuente en el aire y «prácticamente el único en esta estación que causa alergias».",
-    metaDescription: "El ciprés y la arizónica polinizan en invierno, con el máximo en enero y febrero. Calendario por zonas, síntomas y dónde ver el nivel de hoy de tu ciudad.",
+    metaDescription: "Las cupresáceas (ciprés y arizónica) polinizan en invierno, con el máximo en enero y febrero. Calendario por zonas, síntomas y dónde ver el nivel de hoy.",
     queEs: [
       "Las cupresáceas son una familia de árboles y arbustos que incluye los cipreses y las arizónicas. Son especies plantadas: en parques, jardines y setos. La Comunidad de Madrid destaca entre las más habituales «las arizónicas utilizadas como setos en jardines en algunas urbanizaciones».",
       "La SEAIC las cuenta entre los pólenes que causan alergia «con un carácter más local», y nombra a Madrid y Barcelona.",
     ],
     headings: {
-      queEs: "¿Qué son el ciprés y la arizónica?",
+      queEs: "¿Qué son las cupresáceas?",
+      invierno: "¿Alergia en invierno? Puede ser el ciprés",
       sintomas: "Síntomas de la alergia al ciprés",
       temporada: "¿Cuándo es la temporada del ciprés y la arizónica?",
       hoy: "¿Cómo está hoy el polen de ciprés en tu ciudad?",
     },
+    // «Alergia en invierno» is searched most in December and January (about
+    // 850 a month): people with symptoms who do not yet know it is cypress.
+    invierno: [
+      "Si tienes estornudos, picor de nariz y ojos o la nariz tapada en pleno invierno, sobre todo en enero y febrero, puede ser polen. Según la Comunidad de Madrid, en invierno el de las cupresáceas es el polen más frecuente en el aire y «prácticamente el único en esta estación que causa alergias».",
+      "Si los síntomas vuelven cada año en las mismas semanas y mejoran cuando acaba la temporada, coméntaselo a tu médico: un alergólogo puede confirmar con pruebas a qué eres alérgico. La app Respira muestra el nivel semanal de ciprés de la estación de la REA más cercana, o una estimación por calendario, y su diario te ayuda a ver si tus síntomas coinciden con esas semanas.",
+    ],
+    inviernoFaq: "Puede ser polen de cupresáceas (ciprés y arizónica), que poliniza en invierno con el máximo en enero y febrero. Según la Comunidad de Madrid, en invierno es el polen más frecuente en el aire y «prácticamente el único en esta estación que causa alergias». Si los síntomas vuelven cada año en las mismas semanas, un alergólogo puede confirmar con pruebas a qué eres alérgico.",
     sintomas:
       "Los síntomas habituales son los de cualquier alergia al polen: rinitis (estornudos, congestión, picor y goteo nasal) y conjuntivitis (picor y lagrimeo de ojos), en este caso en pleno invierno. En algunas personas, esta alergia se asocia también a reacciones al melocotón y a los cítricos, por una proteína del polen (Cup s 7) que resiste la cocción; la herramienta de alergia cruzada lo explica con sus fuentes.",
     temporadaEuropa:
