@@ -36,6 +36,15 @@ eleventyComputed:
     <p>{{ info.lead }}</p>
   </header>
 
+  {%- if info.invierno %}
+  <section class="section flow" aria-labelledby="invierno">
+    <h2 id="invierno">{{ info.headings.invierno }}</h2>
+    {%- for parrafo in info.invierno %}
+    <p>{{ parrafo | safe }}</p>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+
   {%- if info.queEs %}
   <section class="section flow" aria-labelledby="que-es">
     <h2 id="que-es">{{ info.headings.queEs if (info.headings and info.headings.queEs) else "¿Qué es la " + (info.pollenName | lower) + " que aparece en el tiempo?" }}</h2>
@@ -225,10 +234,17 @@ eleventyComputed:
     {
       "@type": "FAQPage",
       "mainEntity": [
+        {%- if info.inviernoFaq %}
+        {
+          "@type": "Question",
+          "name": {{ info.headings.invierno | dump | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ info.inviernoFaq | dump | safe }} }
+        },
+        {%- endif %}
         {%- if info.queEs %}
         {
           "@type": "Question",
-          "name": {{ ("¿Qué es la " + (info.pollenName | lower) + " que aparece en el tiempo?") | dump | safe }},
+          "name": {{ (info.headings.queEs if (info.headings and info.headings.queEs) else ("¿Qué es la " + (info.pollenName | lower) + " que aparece en el tiempo?")) | dump | safe }},
           "acceptedAnswer": { "@type": "Answer", "text": {{ (info.queEs | join(" ") | striptags) | dump | safe }} }
         },
         {%- endif %}
@@ -239,7 +255,7 @@ eleventyComputed:
         },
         {
           "@type": "Question",
-          "name": {{ ("¿Cuándo es la temporada de " + (info.pollenName | lower) + " en España?") | dump | safe }},
+          "name": {{ (info.headings.temporada if (info.headings and info.headings.temporada) else ("¿Cuándo es la temporada de " + (info.pollenName | lower) + " en España?")) | dump | safe }},
           "acceptedAnswer": { "@type": "Answer", "text": {{ ((info.temporadaEuropa + " " if info.temporadaEuropa else "") + "En España, el polen de " + (info.pollenName | lower) + " alcanza su máxima intensidad en " + peak + ", según el calendario polínico orientativo de Respira.") | dump | safe }} }
         },
         {
