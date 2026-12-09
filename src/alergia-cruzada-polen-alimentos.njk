@@ -89,7 +89,7 @@ altEn: "/en/pollen-food-allergy"
   </section>
 
   <section class="section">
-    {{ m.ctaApp("Sigue tu polen día a día", "Respira te enseña el nivel de hoy de cada uno de tus pólenes donde estés, con previsión de varios días y un diario de síntomas que puedes llevar a tu alergólogo. Gratis, para iPhone.") }}
+    {{ m.ctaApp("Sigue tu polen día a día", "Respira te enseña el nivel de hoy de cada uno de tus pólenes donde estés, con previsión de varios días y un diario de síntomas que puedes llevar a tu alergólogo. Gratis, para iPhone.", href="https://apps.apple.com/app/apple-store/id6759206565?pt=128525298&ct=web-cross-reactivity&mt=8") }}
   </section>
 
   {%- set faq = [
@@ -113,6 +113,7 @@ altEn: "/en/pollen-food-allergy"
     <h2 id="mas">Más sobre el polen</h2>
     <ul class="link-grid">
       <li><a href="/calendario-polen">Calendario polínico de tu ciudad</a></li>
+      <li><a href="/alergia-o-resfriado">¿Alergia o resfriado? Test de 7 preguntas</a></li>
       <li><a href="/mapa-polen-espana">Mapa del polen en España</a></li>
       {%- for info in pollenInfoList %}
       <li><a href="/alergia-{{ info.slug }}">{{ info.h1 }}</a></li>

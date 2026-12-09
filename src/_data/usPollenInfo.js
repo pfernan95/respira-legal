@@ -103,6 +103,7 @@ export default {
             url: "https://agrilifetoday.tamu.edu/2020/12/28/what-is-cedar-fever-experts-explain-texas-winter-irritant/",
           },
         ],
+        link: { href: "/en/allergy-or-cold", text: "Cedar fever or a cold? Take the 7-question symptom check" },
         faq: {
           q: "What is cedar fever?",
           a: "Cedar fever is the allergic reaction to the pollen of mountain cedar, which in Texas is the Ashe juniper. It isn’t a flu or a virus. The trees typically release pollen from mid-December, with a peak in mid-January, tapering off toward early March, and it is worst in the Hill Country west of Interstate 35.",

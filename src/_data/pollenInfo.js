@@ -116,7 +116,7 @@ export default {
     // 850 a month): people with symptoms who do not yet know it is cypress.
     invierno: [
       "Si tienes estornudos, picor de nariz y ojos o la nariz tapada en pleno invierno, sobre todo en enero y febrero, puede ser polen. Según la Comunidad de Madrid, en invierno el de las cupresáceas es el polen más frecuente en el aire y «prácticamente el único en esta estación que causa alergias».",
-      "Si los síntomas vuelven cada año en las mismas semanas y mejoran cuando acaba la temporada, coméntaselo a tu médico: un alergólogo puede confirmar con pruebas a qué eres alérgico. La app Respira muestra el nivel semanal de ciprés de la estación de la REA más cercana, o una estimación por calendario, y su diario te ayuda a ver si tus síntomas coinciden con esas semanas.",
+      "Si los síntomas vuelven cada año en las mismas semanas y mejoran cuando acaba la temporada, coméntaselo a tu médico: un alergólogo puede confirmar con pruebas a qué eres alérgico. La app Respira muestra el nivel semanal de ciprés de la estación de la REA más cercana, o una estimación por calendario, y su diario te ayuda a ver si tus síntomas coinciden con esas semanas. Si dudas entre alergia y resfriado, <a href=\"/alergia-o-resfriado\">haz el test de siete preguntas</a>.",
     ],
     inviernoFaq: "Puede ser polen de cupresáceas (ciprés y arizónica), que poliniza en invierno con el máximo en enero y febrero. Según la Comunidad de Madrid, en invierno es el polen más frecuente en el aire y «prácticamente el único en esta estación que causa alergias». Si los síntomas vuelven cada año en las mismas semanas, un alergólogo puede confirmar con pruebas a qué eres alérgico.",
     sintomas:

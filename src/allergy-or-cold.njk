@@ -1,0 +1,153 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: allergyOrCold.pages
+  size: 1
+  alias: P
+  addAllPagesToCollections: true
+permalink: "{{ P.permalink }}"
+ogType: article
+altEs: "/alergia-o-resfriado"
+altEn: "/en/allergy-or-cold"
+altJa: "/ja/kafunsho-kaze"
+---
+{#- «¿Alergia o resfriado?», one page per language from
+    src/_data/allergyOrCold.js; lang, title and description come from
+    allergy-or-cold.11tydata.js. The questions are in the page and the script
+    (assets/js/allergy-or-cold.js) only scores them and shows the result that
+    is already written here: no request, no storage, no analytics. -#}
+{%- import "macros.njk" as m -%}
+<main class="page">
+
+  <nav class="breadcrumbs" aria-label="{{ P.crumbAria }}">
+    <a href="{{ P.home }}">{{ P.homeLabel }}</a> › {{ P.crumb }}
+  </nav>
+
+  <header class="flow">
+    <h1>{% if P.h1Phrases %}{% for ph in P.h1Phrases %}<span class="phrase">{{ ph }}</span>{% endfor %}{% else %}{{ P.h1 }}{% endif %}</h1>
+    <p>{{ P.lead }}</p>
+  </header>
+
+  <div class="notice" role="note">
+    {%- for n in P.notice %}
+    <p>{{ n | safe }}</p>
+    {%- endfor %}
+  </div>
+
+  <section class="data-panel flow wide" aria-labelledby="quiz">
+    <h2 id="quiz">{{ P.quiz.h2 }}</h2>
+    <p id="aoc-nojs" class="text-secondary">{{ P.quiz.noJs }}</p>
+    <form id="aoc-form" class="tool-form quiz" hidden novalidate>
+      {%- for q in P.questions %}
+      <fieldset class="chips">
+        <legend>{{ loop.index }}. {{ q.q }}</legend>
+        {%- for o in q.options %}
+        <label class="chip"><input type="radio" name="{{ q.id }}" value="{{ o.v }}"><span>{{ o.label }}</span></label>
+        {%- endfor %}
+      </fieldset>
+      {%- endfor %}
+      <p id="aoc-missing" class="aoc-missing" role="alert" hidden>{{ P.quiz.missing }}</p>
+      <div><button type="submit" class="btn btn-primary">{{ P.quiz.submit }}</button></div>
+    </form>
+
+    <div id="aoc-result" class="aoc-result flow" tabindex="-1" hidden>
+      {%- for key, r in P.results %}
+      <div class="flow" data-result="{{ key }}" hidden>
+        <h3>{{ r.h }}</h3>
+        {%- for p in r.p %}
+        <p>{{ p | safe }}</p>
+        {%- endfor %}
+      </div>
+      {%- endfor %}
+      {%- for key, f in P.flags %}
+      <p class="notice" data-flag="{{ key }}" hidden>{{ f | safe }}</p>
+      {%- endfor %}
+      <div class="flow" data-why hidden>
+        <h4>{{ P.quiz.whyH }}</h4>
+        <ul id="aoc-why"></ul>
+      </div>
+      <p><button type="button" class="btn" id="aoc-again">{{ P.quiz.again }}</button></p>
+    </div>
+  </section>
+
+  <section class="section flow" aria-labelledby="compare">
+    <h2 id="compare">{{ P.compare.h2 }}</h2>
+    <div class="scroller">
+      <table class="compare aoc-compare">
+        <caption>{{ P.compare.caption }}</caption>
+        <thead><tr>{% for c in P.compare.cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {%- for row in P.compare.rows %}
+          <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td><td>{{ row[2] }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p>{{ P.compare.note }}</p>
+  </section>
+
+  <section class="section flow" aria-labelledby="season">
+    <h2 id="season">{{ P.season.h2 }}</h2>
+    {%- for p in P.season.p %}
+    <p>{{ p | safe }}</p>
+    {%- endfor %}
+  </section>
+
+  <section class="section faq" aria-labelledby="faq">
+    <h2 id="faq">{{ "よくある質問" if P.lang == "ja" else ("Frequently asked questions" if P.lang == "en" else "Preguntas frecuentes") }}</h2>
+    {%- for f in P.faq %}
+    <details>
+      <summary>{{ f.q }}</summary>
+      <p>{{ f.a }}</p>
+    </details>
+    {%- endfor %}
+  </section>
+
+  <section class="section">
+    {{ m.ctaApp(P.cta.h, P.cta.text, i18nWeb[P.lang], href=P.cta.href) }}
+  </section>
+
+  <section class="section flow" aria-labelledby="sources">
+    <h2 id="sources">{{ P.sourcesH }}</h2>
+    <ul class="sources-list">
+      {%- for s in P.sources %}
+      <li><a href="{{ s.url }}" rel="noopener">{{ s.t | safe }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="more">
+    <h2 id="more">{{ P.moreH }}</h2>
+    <ul class="link-grid">
+      {%- for l in P.more %}
+      <li><a href="{{ l.href }}">{{ l.t }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+</main>
+
+{%- set payload = { "allergyAt": allergyOrCold.scoring.allergyAt, "coldAt": allergyOrCold.scoring.coldAt, "questions": P.questions } %}
+<script type="application/json" id="aoc-data">{{ payload | dump | safe }}</script>
+<script src="/assets/js/allergy-or-cold.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ P.homeLabel | dump | safe }}, "item": "https://respiraapp.fit{{ P.home }}" },
+        { "@type": "ListItem", "position": 2, "name": {{ P.crumb | dump | safe }}, "item": "https://respiraapp.fit{{ page.url | extensionless }}" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for f in P.faq %}
+        { "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    }
+  ]
+}
+</script>

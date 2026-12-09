@@ -31,6 +31,9 @@ eleventyComputed:
     {%- for para in extra.paragraphs %}
     <p>{{ para }}</p>
     {%- endfor %}
+    {%- if extra.link %}
+    <p><a href="{{ extra.link.href }}">{{ extra.link.text }}</a></p>
+    {%- endif %}
     {%- if extra.sources %}
     <p class="fine-print">Sources: {% for src in extra.sources %}<a href="{{ src.url }}" rel="noopener">{{ src.name }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.</p>
     {%- endif %}
