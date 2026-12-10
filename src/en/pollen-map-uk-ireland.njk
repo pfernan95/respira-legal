@@ -9,6 +9,7 @@ description: "Today's pollen level in 19 cities across England, Scotland, Wales,
 {%- import "macros.njk" as m -%}
 {%- set LEVEL_EN_PAGE = { "low": "Low", "moderate": "Moderate", "high": "High", "very_high": "Very high", "extreme": "Extreme" } -%}
 {%- set NATIONS = ["England", "Scotland", "Wales", "Northern Ireland", "Ireland"] -%}
+{%- set HUB = ukCities | ukHubToday(ukPollenData, ["grass", "birch", "alder", "mugwort", "ragweed"]) -%}
 
 <main class="page">
   <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a> › UK and Ireland</nav>
@@ -19,6 +20,11 @@ description: "Today's pollen level in 19 cities across England, Scotland, Wales,
     {{ m.updateLineGb(ukPollenData.fetchedAt, false) }}
     <p>Used Kleenex's Your Pollen Pal app? It {{ 'closed' if build.nowIso >= '2026-12-11' else 'closes' }} on 11 December 2026: <a href="/en/kleenex-pollen-pal-alternatives">the UK alternatives to Your Pollen Pal</a>.</p>
   </header>
+
+  <section class="section" aria-labelledby="high-today">
+    <h2 id="high-today">Is the pollen count high today?</h2>
+    <p>{{ HUB.answer }}</p>
+  </section>
 
   {%- for nation in NATIONS %}
   {%- set inNation = [] %}
@@ -61,6 +67,16 @@ description: "Today's pollen level in 19 cities across England, Scotland, Wales,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://respiraapp.fit/en/" },
         { "@type": "ListItem", "position": 2, "name": "UK and Ireland", "item": "https://respiraapp.fit{{ page.url | extensionless }}" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the pollen count high today in the UK and Ireland?",
+          "acceptedAnswer": { "@type": "Answer", "text": {{ HUB.answer | dump | safe }} }
+        }
       ]
     },
     {
