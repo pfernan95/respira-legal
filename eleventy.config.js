@@ -322,6 +322,42 @@ export default function (eleventyConfig) {
    * `clima` is this city's CAMS 2023-2025 monthly table, `all` every city's,
    * keyed like cityClimatology.json.
    */
+  // The UK and Ireland hub answers "is the pollen count high today" for the whole of both countries: the long
+  // queries with no city in them (Search Console, Sep–Dec 2026) land on single city pages at positions 15–28.
+  // Built from the same CAMS forecast as the city pages; a city with no forecast is left out and counted.
+  eleventyConfig.addFilter("ukHubToday", (cities, data, types) => {
+    const name = (id) => POLLEN_TYPES[id].nameEn.toLowerCase();
+    const ORDER = ["low", "moderate", "high", "very_high", "extreme"];
+    const rows = cities
+      .map((c) => ({ c, d: data.cities[c.key]?.days?.[0] }))
+      .filter((r) => r.d && r.d.overallLevel != null);
+    const missing = cities.length - rows.length;
+    if (!rows.length) {
+      return { answer: `There is no pollen forecast for the ${cities.length} cities today, so this page cannot say. It shows no level rather than a zero.`, date: null };
+    }
+    const top = rows.reduce((m, r) => Math.max(m, ORDER.indexOf(r.d.overallLevel)), 0);
+    const lv = ORDER[top];
+    const atTop = rows.filter((r) => r.d.overallLevel === lv);
+    const date = rows[0].d.date;
+    const day = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
+    const doms = [...new Set(atTop.map((r) => r.d.dominant).filter(Boolean))].filter((id) => types.includes(id));
+    const domText = doms.length ? `, led by ${doms.map(name).join(" and ")}` : "";
+    const list = (arr) => (arr.length <= 1 ? arr.join("") : `${arr.slice(0, -1).join(", ")} and ${arr[arr.length - 1]}`);
+    const names = atTop.map((r) => r.c.name);
+    const shown = names.length > 6 ? `${names.slice(0, 6).join(", ")} and ${names.length - 6} more` : list(names);
+    const all = atTop.length === rows.length;
+    const lead = top >= 2 ? (all ? "Yes." : "Yes, in places.") : top === 1 ? (all ? "Not high: moderate." : "Not high: moderate at most.") : "No.";
+    const noData = missing ? ` ${missing} ${missing === 1 ? "city has" : "cities have"} no forecast today.` : "";
+    let answer;
+    if (all) {
+      answer = `${lead} For ${day}, the overall pollen level forecast is ${LEVEL_EN[lv].toLowerCase()} in all ${rows.length} cities${domText}.${noData}`;
+    } else {
+      answer = `${lead} For ${day}, the highest overall pollen level forecast in the UK and Ireland is ${LEVEL_EN[lv].toLowerCase()}, in ${shown}${domText}. The other ${rows.length - atTop.length} ${rows.length - atTop.length === 1 ? "city is" : "cities are"} lower.${noData}`;
+    }
+    answer += " This is the highest level the Copernicus CAMS model forecasts for any pollen type during the day; each city's page has the level by type.";
+    return { answer, date };
+  });
+
   eleventyConfig.addFilter("ukCityText", (city, today, clima, all, types) => {
     const name = (id) => POLLEN_TYPES[id].nameEn.toLowerCase();
     const peakOf = (series) => Math.max(...series.map((c) => (c ? c.value : 0)));
