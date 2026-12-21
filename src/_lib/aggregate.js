@@ -79,6 +79,9 @@ function groupByDay(hourly) {
  *   aqi: { value, pm2_5, pm10, ozone },          // means, rounded
  * }
  */
+// A forecast day needs at least half its hours from the model to be shown.
+const MIN_POLLEN_HOURS = 12;
+
 export function aggregateDays(hourly, types = API_POLLEN_TYPES) {
   const days = groupByDay(hourly);
   const result = [];
@@ -118,8 +121,15 @@ export function aggregateDays(hourly, types = API_POLLEN_TYPES) {
 
     const aqiMean = meanOf(pick("european_aqi"));
 
+    // Hours with any pollen value: CAMS stops mid-way through its last day
+    // (often a single 00:00 hour), and a "daily max" of one hour is not a day.
+    const pollenHours = idxs.filter((i) =>
+      types.some((id) => hourly[POLLEN_TYPES[id].openMeteoKey]?.[i] != null),
+    ).length;
+
     result.push({
       date,
+      pollenHours,
       pollen,
       dominant,
       overallLevel: levels.length ? getOverallPollenLevel(levels) : null,
@@ -132,15 +142,19 @@ export function aggregateDays(hourly, types = API_POLLEN_TYPES) {
     });
   }
 
-  // CAMS only provides pollen ~5 days ahead even though the API accepts
-  // forecast_days=7: trailing days come back all-null. Drop them — the page
+  // CAMS only provides pollen ~4 full days ahead even though the API accepts
+  // forecast_days=7: trailing days come back all-null or with a single hour. Drop them — the page
   // must never promise more days than it can serve. But if NO day has pollen
   // (e.g. the Canary Islands sit outside CAMS pollen coverage), keep the days:
   // they still carry AQI and a date, and the template states there is no
   // pollen forecast for that location instead of rendering an empty page.
   const anyPollen = result.some((d) => d.overallLevel !== null);
   if (anyPollen) {
-    while (result.length && result[result.length - 1].overallLevel === null) {
+    while (
+      result.length &&
+      (result[result.length - 1].overallLevel === null ||
+        result[result.length - 1].pollenHours < MIN_POLLEN_HOURS)
+    ) {
       result.pop();
     }
   }

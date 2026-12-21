@@ -11,7 +11,7 @@ ogType: article
 eleventyComputed:
   title: "{{ city.name }} Pollen Count Today & Forecast | Respira"
   ogTitle: "{{ city.name }} Pollen Count Today & Forecast"
-  description: "Pollen count in {{ city.name }} today by type (grass, birch, alder…), a 5-day forecast and {{ city.name }}'s own month-by-month pollen calendar. Updated daily."
+  description: "Pollen count in {{ city.name }} today by type (grass, birch, alder…), a 4-day forecast and {{ city.name }}'s own month-by-month pollen calendar. Updated daily."
 ---
 {%- import "macros.njk" as m -%}
 {%- set POLLEN_TYPES = constants.pollen.POLLEN_TYPES -%}
@@ -113,7 +113,7 @@ eleventyComputed:
 
   <section class="section" aria-labelledby="app">
     <h2 id="app">Track pollen where you are</h2>
-    <p>This page is rebuilt once a day for {{ city.name }}. Respira shows the level for your own location, a five-day forecast, alerts the morning your allergen crosses your threshold, and a symptom diary you can export as a PDF for your GP or allergy specialist.</p>
+    <p>This page is rebuilt once a day for {{ city.name }}. Respira shows the level for your own location, a four-day forecast, alerts the morning your allergen crosses your threshold, and a symptom diary you can export as a PDF for your GP or allergy specialist.</p>
     {#- February to May: the alder, birch and hazel custom product page
         (src/_data/storePages.js). In the app, UK and Irish alder runs February
         to April and birch April to June. The site rebuilds daily, so the link
