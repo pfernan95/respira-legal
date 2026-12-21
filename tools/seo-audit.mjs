@@ -258,6 +258,20 @@ for (const [, href] of llms.matchAll(/\]\((https:\/\/respiraapp\.fit[^)\s]*)\)/g
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
 if (/Disallow:\s*\/(assets|.*\.css|.*\.js)/i.test(robots)) err('robots.txt', 'blocks CSS/JS that Google needs to render the page');
 if (!/Sitemap:\s*https:\/\/respiraapp\.fit\/sitemap\.xml/.test(robots)) err('robots.txt', 'does not declare the sitemap');
+// The sitemap index (a fresh URL for Search Console) must list exactly /sitemap.xml.
+{
+  const idxFile = path.join(SITE, 'sitemap-index.xml');
+  if (!fs.existsSync(idxFile)) err('sitemap-index.xml', 'missing');
+  else {
+    const idx = fs.readFileSync(idxFile, 'utf8');
+    const locs = [...idx.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    if (!idx.trimStart().startsWith('<?xml') || !/<sitemapindex xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/.test(idx))
+      err('sitemap-index.xml', 'not a sitemap index');
+    if (locs.length !== 1 || locs[0] !== ORIGIN + '/sitemap.xml') err('sitemap-index.xml', `must list only ${ORIGIN}/sitemap.xml, lists ${locs.join(', ') || 'nothing'}`);
+    if (!/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/.test(idx)) err('sitemap-index.xml', 'lastmod missing or not a date');
+  }
+  if (!/Sitemap:\s*https:\/\/respiraapp\.fit\/sitemap-index\.xml/.test(robots)) err('robots.txt', 'does not declare the sitemap index');
+}
 
 console.log(`${pages.length} HTML files, ${indexable.length} indexable, ${sitemapUrls.size} in sitemap`);
 for (const w of warnings) console.log('warn  ' + w);

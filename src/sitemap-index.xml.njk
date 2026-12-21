@@ -1,0 +1,17 @@
+---
+permalink: sitemap-index.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{#- A sitemap index that points at the one sitemap. It exists only to give
+    Search Console a fresh URL: since 22 Oct 2026 it reports «No se ha podido
+    obtener» for /sitemap.xml although the file is valid and served 200 as
+    application/xml, and Google found the 99 pollen × city pages only after
+    they were linked. Keep /sitemap.xml as it is: robots.txt, IndexNow and the
+    SEO audit read it. #}
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://respiraapp.fit/sitemap.xml</loc>
+    <lastmod>{{ pollenData.fetchedAt | fechaMadrid }}</lastmod>
+  </sitemap>
+</sitemapindex>
