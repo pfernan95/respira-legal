@@ -32,7 +32,7 @@ Pollen data for Spain and the rest of Europe comes from the CAMS atmospheric mod
 - [Respira vs Allergy Plus by Pollen.com](https://respiraapp.fit/en/respira-vs-pollen-com)
 - [Respira vs Zyrtec AllergyCast](https://respiraapp.fit/en/respira-vs-zyrtec-allergycast)
 - [Respira vs IQAir AirVisual](https://respiraapp.fit/en/respira-vs-iqair-airvisual)
-- [Mejores apps para la alergia en España (2026)](https://respiraapp.fit/mejores-apps-alergia-espana) (Spanish)
+- [Mejores apps de alergia al polen en España](https://respiraapp.fit/mejores-apps-alergia-espana) (Spanish): Respira, AirCare, Alergia España, Alerta Polen, MASK-air, Pollen+, Polen Control, Polen REA and Puedo respirar?, compared by pollen data source, symptom diary, alerts, price and Spanish App Store rating, from each app's own listing (22 Dec 2026). Says when another app is the better choice.
 - [Calidad del aire y polen: por qué van juntos](https://respiraapp.fit/calidad-aire-y-polen) (Spanish)
 
 ## Pollen by allergen — Spain (Spanish)

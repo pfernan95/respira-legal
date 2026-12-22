@@ -398,6 +398,12 @@ eleventyExcludeFromCollections: true
   .clima abbr { text-decoration: none; }
   .bytype .bt-now { outline: 1px solid var(--text-secondary); outline-offset: -1px; }
 
+  /* App comparison: text cells, so left-aligned with a rule between rows */
+  .compare { min-inline-size: 42rem; inline-size: 100%; border-collapse: collapse; font-size: var(--fs--1); }
+  .compare th, .compare td { text-align: start; vertical-align: top; padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; border-block-end: 1px solid var(--border); line-height: 1.4; }
+  .compare thead th { color: var(--text-secondary); font-weight: 500; vertical-align: bottom; }
+  .compare [scope="row"] { position: sticky; inset-inline-start: 0; background: var(--bg); min-inline-size: 7rem; max-inline-size: 9rem; }
+
   /* Heatmap calendario polínico */
   .heatmap { min-inline-size: 40rem; inline-size: 100%; }
   .heatmap th, .heatmap td { padding: 2px; font-size: .75rem; }

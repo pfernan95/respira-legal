@@ -1,72 +1,129 @@
 ---
 layout: layouts/base.njk
 permalink: "mejores-apps-alergia-espana.html"
-title: "Mejores apps para la alergia en España (2026) — Respira"
-ogTitle: "Mejores apps para la alergia en España (2026)"
-description: "Qué app instalar si tienes alergia en España: polen por especie, calidad del aire o las dos cosas. Comparativa con fuentes y valoraciones reales."
+title: "Mejores apps de alergia al polen en España, comparadas"
+ogTitle: "Mejores apps de alergia al polen en España"
+description: "Nueve apps de polen para iPhone en España, comparadas: de dónde sacan el dato, si tienen diario y avisos, cuánto cuestan y qué nota les ponen."
 ogType: article
 ---
-{%- set fecha = airQualityApps.fecha -%}
+{%- import "macros.njk" as m -%}
+{%- set A = esPollenApps -%}
+{%- set R = A.respira -%}
+{%- set APP_CT = "https://apps.apple.com/app/apple-store/id6759206565?pt=128525298&ct=web-mejores-apps&mt=8" -%}
 
 <main class="page">
-  <nav class="breadcrumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › Apps para la alergia</nav>
+  <nav class="breadcrumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › Apps de alergia al polen</nav>
 
   <header class="flow">
-    <h1>Mejores apps para la alergia en España</h1>
-    <p>Hacemos una de ellas, así que léelo sabiendo eso. Esto no es un ranking con Respira arriba: es qué instalar según lo que realmente busques, con los datos sacados de la ficha de App Store de cada app el {{ fecha }}, incluyendo los casos en los que la respuesta correcta no es la nuestra.</p>
+    <h1>Mejores apps de alergia al polen en España</h1>
+    <p><strong>Una de estas apps, Respira, es nuestra.</strong> Por eso no hay notas puestas por nosotros: comparamos nueve apps de iPhone con lo que dice la ficha de cada una en la App Store española el <time datetime="{{ A.fecha }}">{{ A.fecha | fechaEs }}</time>, y decimos cuándo te conviene otra.</p>
   </header>
 
   <section class="section flow" aria-labelledby="corto">
-    <h2 id="corto">La respuesta corta</h2>
+    <h2 id="corto">Qué app elegir según lo que necesitas</h2>
     <ul>
-      <li><strong>Solo calidad del aire, dato oficial de España:</strong> ICA del MITECO. Lee la red oficial de vigilancia. Es la fuente.</li>
-      <li><strong>Solo calidad del aire, en Madrid:</strong> Aire de Madrid, del Ayuntamiento, con la red municipal de estaciones.</li>
-      <li><strong>Calidad del aire viajando o comparando ciudades:</strong> IQAir AirVisual, con más de 500.000 ubicaciones en más de 100 países.</li>
-      <li><strong>Polen por especie, y polen junto a calidad del aire:</strong> Respira, o AirCare si cinco tipos de polen te bastan y quieres además índice UV.</li>
+      <li><strong>El polen de hoy donde estés, cada especie por separado, y un diario de síntomas:</strong> Respira.</li>
+      <li><strong>La última medición de la red oficial de tu ciudad, con su fecha:</strong> Alergia España.</li>
+      <li><strong>El respaldo de una sociedad médica y un informe gratis para el médico:</strong> Polen Control, de Almirall y la SEAIC.</li>
+      <li><strong>Avisos por nivel sin pagar, sobre todo en Cataluña y Baleares:</strong> Puedo respirar?</li>
+      <li><strong>Solo un diario de síntomas:</strong> MASK-air.</li>
     </ul>
-    <p>Si has llegado buscando <em>calidad del aire</em> a secas, la respuesta honesta es una de las tres primeras y no hace falta que sigas leyendo. Respira es una app de polen que además muestra calidad del aire, y su dato de aire sale del modelo europeo CAMS, no de las estaciones oficiales.</p>
+  </section>
+
+  <section class="section flow" aria-labelledby="tabla">
+    <h2 id="tabla">Las nueve apps, comparadas</h2>
+    <p>La nuestra va primero y las demás, por orden alfabético. «No lo indica» quiere decir que la ficha no lo menciona, no que la app no lo tenga.</p>
+    <div class="scroller">
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">App</th><th scope="col">De dónde sale el polen</th><th scope="col">Diario de síntomas</th><th scope="col">Avisos</th><th scope="col">Precio</th><th scope="col">Nota sobre 5 (valoraciones)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">{{ R.nombre }} (nuestra)</th><td>{{ R.fuente }}</td><td>{{ R.diario }}</td><td>{{ R.avisos }}</td><td>{{ R.precio }}</td><td>{{ R.nota }}</td></tr>
+          {%- for a in A.otras %}
+          <tr><th scope="row">{{ a.nombre }}</th><td>{{ a.fuente }}</td><td>{{ a.diario }}</td><td>{{ a.avisos }}</td><td>{{ a.precio }}</td><td>{{ a.nota }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section flow" aria-labelledby="hoy">
+    <h2 id="hoy">¿Qué app dice el polen que hay hoy en mi ciudad?</h2>
+    <p>Respira muestra el nivel de hoy de cada polen que elijas para el lugar donde estás, con previsión para los próximos días. En Canarias no hay previsión: el modelo europeo no llega hasta allí. Alergia España lo muestra en 53 ciudades y añade la red que lo midió y la fecha. Polen REA publica información semanal, así que no sirve para saber cómo está el día de hoy.</p>
+    <p>Si no quieres instalar nada, tienes <a href="/mapa-polen-espana">el polen de hoy en las capitales de provincia</a> en esta web, por ejemplo en <a href="/polen-madrid">Madrid</a>, <a href="/polen-barcelona">Barcelona</a>, <a href="/polen-valencia">Valencia</a> o <a href="/polen-sevilla">Sevilla</a>.</p>
   </section>
 
   <section class="section flow" aria-labelledby="apps">
-    <h2 id="apps">Las apps</h2>
+    <h2 id="apps">Las apps, una a una</h2>
 
-    {%- for a in airQualityApps.apps %}
+    <h3>Respira (la nuestra)</h3>
+    <p>Eliges tus alergias y ves solo esos pólenes, cada uno con su nivel de hoy en el lugar donde estás. En España sigue once: gramíneas, olivo, ciprés, arizónica, plátano de sombra, parietaria, abedul, aliso, artemisa, ambrosía y alternaria, según la zona. Tiene previsión de varios días, calidad del aire, diario de síntomas y medicación, y widgets para la pantalla de inicio y la de bloqueo. No hace falta crear una cuenta para empezar.</p>
+    <p>Seis de esos pólenes salen del modelo europeo CAMS. Para el ciprés, el plátano de sombra y la parietaria usa la categoría semanal de la Red Española de Aerobiología cuando hay una estación cerca. Cuando solo tiene el calendario de la temporada, lo marca como estimación.</p>
+    <p><strong>Elígela si</strong> tienes alergia a varios pólenes y quieres verlos por separado, con tu diario al lado.</p>
+    <p class="small text-secondary">De Pablo Fernández Jiménez. Gratis con anuncios; con Respira Pro se quitan los anuncios y se añaden las alertas por nivel, los viajes y el informe en PDF para el alergólogo. <a href="{{ APP_CT }}" rel="noopener">Respira en la App Store</a></p>
+
+    {%- for a in A.otras %}
     <h3>{{ a.nombre }}</h3>
-    <p>{{ a.queEs }}</p>
-    <p><strong>Cuándo elegirla:</strong> {{ a.cuandoElegirla }}</p>
-    <p class="small text-secondary">Fuente de datos: {{ a.fuenteDatos }}. {{ a.valoracion }}. Polen por especie: {{ "sí" if a.hacePolen else "no" }}.</p>
+    <p>{{ a.texto }}</p>
+    <p><strong>Elígela si</strong> {{ a.cuando }}</p>
+    <p class="small text-secondary">De {{ a.autor }}. {{ a.precio }}. <a href="{{ a.url }}" rel="noopener">{{ a.nombre }} en la App Store</a></p>
     {%- endfor %}
+  </section>
 
-    <h3>Respira</h3>
-    <p>App de polen y calidad del aire para 35 países. En España sigue las especies que importan aquí (gramíneas, olivo, ciprés, abedul, parietaria, alternaria y más) con el modelo CAMS enriquecido con la Red Española de Aerobiología, y añade calidad del aire, un diario de síntomas y medicación que puedes exportar en PDF para tu alergólogo, y widgets en pantalla de inicio y de bloqueo.</p>
-    <p><strong>Cuándo elegirla:</strong> si tienes alergia y quieres saber qué polen concreto está alto hoy, no solo si el aire está limpio. Y si además quieres llevar registro de cómo te encuentras para enseñárselo a un médico.</p>
-    <p class="small text-secondary">Fuente de datos: modelo CAMS (Copernicus) vía Open-Meteo, con la Red Española de Aerobiología para estaciones en España. 4,9 sobre 5 con 14 valoraciones (App Store España, {{ fecha }}). Polen por especie: sí.</p>
+  <section class="section flow" aria-labelledby="fuentes">
+    <h2 id="fuentes">Medición, modelo o calendario: por qué dos apps no coinciden</h2>
+    <p>Hay tres formas de decir cuánto polen hay, y ninguna app las tiene todas en todas partes:</p>
+    <ul>
+      <li><strong>Medición.</strong> Una red cuenta los granos que recoge un captador. Cuenta polen de verdad, pero suele publicarse con días de retraso y solo describe la zona del captador.</li>
+      <li><strong>Modelo.</strong> CAMS, el servicio europeo Copernicus, calcula el polen en casi toda Europa y permite dar previsión. Cubre gramíneas, olivo, abedul, aliso, artemisa y ambrosía. No incluye el ciprés, el plátano de sombra ni la parietaria.</li>
+      <li><strong>Calendario.</strong> Dice en qué meses suele haber cada polen. Orienta, pero no sabe cómo está el día de hoy.</li>
+    </ul>
+    <p>Antes de fiarte de una app, mira si te dice cuál de las tres estás viendo.</p>
   </section>
 
   <section class="section flow" aria-labelledby="donde-no">
-    <h2 id="donde-no">Dónde Respira no es la respuesta</h2>
-    <p>Si lo único que quieres es calidad del aire con dato oficial validado, instala ICA o Aire de Madrid. Miden estaciones reales de la red pública; Respira te da salida de modelo, que es otra cosa y no pretende sustituirla.</p>
-    <p>Si quieres profundidad de calidad del aire —histórico largo, mapas, comparar países— IQAir está muy por delante y no es discutible.</p>
-    <p>Y si cinco tipos de polen te bastan y te interesan el índice UV o los incendios, AirCare cubre eso y Respira no.</p>
+    <h2 id="donde-no">Cuándo Respira no es la mejor opción</h2>
+    <ul>
+      <li>Si quieres la medición de tu ciudad y no un modelo, Alergia España o la web de tu red autonómica.</li>
+      <li>Si quieres el informe para el médico sin pagar, Polen Control. En Respira, el PDF es de la versión Pro.</li>
+      <li>Si usas Android: Respira solo está para iPhone.</li>
+      <li>Si solo te interesa la calidad del aire, la app oficial ICA, del Gobierno, o Aire de Madrid leen las estaciones públicas. Lo explicamos en <a href="/calidad-aire-y-polen">por qué la calidad del aire y el polen van juntos</a>.</li>
+    </ul>
   </section>
 
-  <section class="section" aria-labelledby="app">
-    <h2 id="app">Probar Respira</h2>
-    <p>Gratis en la App Store. Polen por especie para tu ubicación, calidad del aire, diario de síntomas y widgets.</p>
-    <p><a class="button" href="https://apps.apple.com/app/6759206565" rel="noopener">Descargar Respira para iPhone</a></p>
+  <section class="section">
+    {{ m.ctaApp("Prueba Respira", "El nivel de hoy de cada uno de tus pólenes donde estés, previsión de varios días y diario de síntomas. Gratis, para iPhone.", href=APP_CT) }}
+  </section>
+
+  {%- set faq = [
+    { "q": "¿Cuál es la mejor app para la alergia al polen en España?", "a": "Depende de lo que busques. Respira, que es nuestra, muestra el nivel de hoy de cada polen por separado donde estés y tiene diario de síntomas. Alergia España enseña la última medición de las redes oficiales en 53 ciudades. Polen Control tiene el respaldo de la Sociedad Española de Alergología e Inmunología Clínica." },
+    { "q": "¿Qué app de polen es gratis?", "a": "Las nueve se pueden descargar gratis. Alergia España, MASK-air, Pollen+, Polen Control, Polen REA y Puedo respirar? no muestran compras en su ficha. Respira, AirCare y Alerta Polen tienen una parte de pago opcional." },
+    { "q": "¿Qué app incluye el ciprés?", "a": "Según sus fichas, Respira, Alergia España y Polen Control. En Respira el nivel sale de la Red Española de Aerobiología o, si no hay estación cerca, del calendario de la temporada, marcado como estimación. El modelo europeo CAMS no incluye el ciprés." },
+    { "q": "¿Alguna app muestra el polen y la calidad del aire a la vez?", "a": "Sí: Respira, Alergia España y AirCare muestran las dos cosas. AirCare cubre cinco tipos de polen." }
+  ] -%}
+  <section class="section faq" aria-labelledby="preguntas">
+    <h2 id="preguntas">Preguntas frecuentes</h2>
+    {%- for f in faq %}
+    <details>
+      <summary>{{ f.q }}</summary>
+      <p>{{ f.a }}</p>
+    </details>
+    {%- endfor %}
   </section>
 
   <section class="section" aria-labelledby="mas">
-    <h2 id="mas">Polen por alérgeno</h2>
+    <h2 id="mas">Más sobre tu polen</h2>
     <ul class="link-grid">
+      <li><a href="/calendario-polen">Calendario polínico de tu ciudad</a></li>
+      <li><a href="/alergia-o-resfriado">¿Alergia o resfriado? Test de 7 preguntas</a></li>
       {%- for info in pollenInfoList %}
-      <li><a href="/alergia-{{ info.slug }}">{{ info.h1 | replace("Alergia al ", "") | replace("Alergia a la ", "") }}</a></li>
+      <li><a href="/alergia-{{ info.slug }}">{{ info.h1 }}</a></li>
       {%- endfor %}
     </ul>
-    <p><a href="/calidad-aire-y-polen">Calidad del aire y polen: por qué van juntos si tienes alergia</a></p>
   </section>
 
-  <p class="fine-print">Respira es una herramienta informativa. No sustituye el diagnóstico ni el criterio de un profesional médico. Los datos de otras apps proceden de sus fichas públicas de App Store el {{ fecha }} y pueden haber cambiado.</p>
+  <p class="fine-print">Respira es una herramienta informativa. No sustituye el diagnóstico ni el criterio de un profesional médico. Los datos de otras apps salen de sus fichas públicas de la App Store del {{ A.fecha | fechaEs }} y pueden haber cambiado.</p>
 </main>
 
 <script type="application/ld+json">
@@ -77,27 +134,15 @@ ogType: article
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://respiraapp.fit/" },
-        { "@type": "ListItem", "position": 2, "name": "Apps para la alergia", "item": "https://respiraapp.fit{{ page.url | extensionless }}" }
+        { "@type": "ListItem", "position": 2, "name": "Apps de alergia al polen", "item": "https://respiraapp.fit{{ page.url | extensionless }}" }
       ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Cuál es la mejor app para la alergia al polen en España?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Depende de qué busques. Para polen por especie, Respira sigue las especies relevantes en España con el modelo CAMS y la Red Española de Aerobiología, y añade diario de síntomas y widgets. AirCare también junta polen y calidad del aire, con cinco tipos de polen. Si solo quieres calidad del aire oficial, ICA del MITECO o Aire de Madrid son la fuente correcta." }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuál es la mejor app de calidad del aire en España?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Para calidad del aire con dato oficial, la app ICA del Ministerio para la Transición Ecológica, que lee la red oficial española de vigilancia. En Madrid, Aire de Madrid del Ayuntamiento usa la red municipal de estaciones. Para comparar ciudades o viajar, IQAir AirVisual cubre más de 500.000 ubicaciones. Respira muestra calidad del aire, pero a partir del modelo CAMS, no de estaciones oficiales." }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Hay alguna app que muestre polen y calidad del aire a la vez?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Sí. Respira muestra polen por especie y calidad del aire en la misma pantalla, con diario de síntomas y widgets. AirCare también combina ambos, con cinco tipos de polen más índice UV e incendios. Las apps oficiales de calidad del aire españolas no cubren polen." }
-        }
+        {%- for f in faq %}
+        { "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
       ]
     }
   ]
