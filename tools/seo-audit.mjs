@@ -273,6 +273,16 @@ if (!/Sitemap:\s*https:\/\/respiraapp\.fit\/sitemap\.xml/.test(robots)) err('rob
   if (!/Sitemap:\s*https:\/\/respiraapp\.fit\/sitemap-index\.xml/.test(robots)) err('robots.txt', 'does not declare the sitemap index');
 }
 
+// ── Legal pages must not go live with a blank left to fill in ────────────
+// The controller's name, tax ID and address, and the publication date, are
+// marked with class="pending" until the developer gives them.
+for (const f of ['privacidad', 'condiciones', 'en/privacy', 'en/terms', 'ja/privacy']) {
+  const file = path.join(SITE, f + '.html');
+  if (!fs.existsSync(file)) { err('/' + f, 'legal page missing'); continue; }
+  const n = (fs.readFileSync(file, 'utf8').match(/class="pending"/g) || []).length;
+  if (n) err('/' + f, `${n} blanks still to fill in (class="pending")`);
+}
+
 console.log(`${pages.length} HTML files, ${indexable.length} indexable, ${sitemapUrls.size} in sitemap`);
 for (const w of warnings) console.log('warn  ' + w);
 for (const e of errors) console.log('ERROR ' + e);

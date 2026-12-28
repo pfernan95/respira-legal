@@ -29,93 +29,168 @@
     .date { color: #636E72; font-size: 14px; }
     a { color: #4E6B54; }
     .back-link { display: inline-block; margin-top: 24px; color: #636E72; text-decoration: none; font-size: 14px; }
+    .pending { background: #FFE08A; color: #2D3436; padding: 0 4px; border-radius: 3px; }
   </style>
 </head>
 <body>
 <main>
   <h1>Respira &mdash; Privacy Policy</h1>
-  <p class="date">Last updated: 29 October 2026</p>
+  <p class="date">Last updated: <mark class="pending">[PENDING: publication date]</mark></p>
 
-  <h2>1. Information we collect</h2>
-  <p><strong>Account data:</strong> When you sign up we collect your name, email address and password (encrypted). If you sign in with Google or Apple, we receive your name and email from those providers.</p>
-  <p><strong>Location data:</strong> We ask for your location (city, region, country) to show you pollen levels and air quality for your area. You can pick your location manually without granting GPS access. You may also save additional locations (for example "Home" or "Work"), which are stored with their coordinates and synced between your devices.</p>
-  <p><strong>Trip data:</strong> If you plan a trip in the app, we store the destination (city and coordinates) and the trip dates so we can show you the pollen forecast for that place and send you related alerts. You can delete your trips at any time.</p>
-  <p><strong>Health data (diary):</strong> The symptoms, severity, medication and notes you record in your personal diary. With each entry we also store that day's pollen and air-quality levels for your location, and which source provided them. This data is private and only you can access it.</p>
-  <p><strong>Preferences:</strong> Settings such as font size, selected allergens and notification preferences.</p>
-  <p><strong>Notifications:</strong> If you enable notifications, we store a technical identifier for your device (a push notification token) so we can send you alerts about pollen levels and your trips. Delivery goes through the Expo service and your operating system's notification service. You can turn them off at any time in the app or in your device settings.</p>
-  <p><strong>Purchase data:</strong> If you subscribe to Respira Pro, your transaction is processed by the Apple App Store. We do not store payment details (card, bank account). Your subscription status is managed through RevenueCat (see section 4).</p>
-  <p><strong>Usage data (analytics):</strong> To understand how the app is used and improve it, we collect interaction events (screens viewed, actions taken) and app lifecycle events (launch, foreground). These events are linked to an internal user identifier so they are not double-counted across devices, which makes them <strong>pseudonymous</strong> rather than anonymous. <strong>They contain no clinical data whatsoever: not the contents of your diary, not your symptoms, not their severity, not which medications you take, not which allergies you have &mdash; not even a count of them.</strong> <strong>We ask for your consent before collecting it.</strong> From version 2.4.0, when you open the app you'll see a notice with the option to accept or decline, and nothing is sent until you answer. If you decline, nothing is collected. You can change your choice at any time under Profile &rarr; About Respira &rarr; "Share usage data". In earlier versions this collection was on by default and could be turned off with that same switch. We store on your profile whether you accepted or declined, only to respect your choice and to know how many people accept. See section 4 for the provider.</p>
-  <p><strong>Aggregate totals:</strong> We also count daily totals from our own database (for example, how many accounts were created or how many diary entries were written that day) and send them to our analytics provider as numbers, not linked to any person or identifier. They do not include diary contents.</p>
-  <p><strong>Error reports:</strong> When the app fails, we send a technical crash report: the type of error, the stack trace of the code where it happened, and device data (model, operating system version, app version). It is used only to find and fix bugs. It does not include the contents of your diary. It is only sent if you accepted analytics, and it is turned off by the same switch.</p>
-  <p><strong>Survey answers:</strong> Occasionally we may show you a short survey inside the app &mdash; for example when you close the subscription screen. Answering is voluntary and you can dismiss it. If you answer, we store the option you pick and, if you write free text, that text. Please do not include personal or health information in those answers.</p>
-
-  <h2>2. Advertising</h2>
-  <p>Respira shows ads through Unity LevelPlay (formerly ironSource) to users on the free version. Respira Pro users see no ads at all.</p>
-  <p><strong>Non-personalized by design.</strong> Before the advertising SDK is initialised, Respira instructs it not to use your data for personalised advertising and not to sell or share it. The ads you see are contextual, not based on a profile of you. If those instructions cannot be applied for any reason, the app does not initialise the advertising SDK at all &mdash; it shows no ads rather than personalised ones.</p>
-  <p><strong>Ad formats:</strong> Respira uses adaptive banners on the home screen and interstitials shown occasionally when moving between sections of the app (with a frequency cap and an initial grace period after opening the app). These ads are supplied by Unity LevelPlay and its partner networks.</p>
-  <p><strong>App Tracking Transparency:</strong> On iOS you may be asked for permission to track. Respira does not build advertising profiles and does not share your diary. Respira Pro users are not asked at all.</p>
-
-  <h2>3. Cookies and analytics on the website (respiraapp.fit)</h2>
-  <p>This section covers the website only, not the app. We use <strong>PostHog Cloud EU</strong> to see, in aggregate, how many visits each page gets and where they come from (for example, a search engine or a link). We collect the page visited, the referring page, and basic technical browser data. We do not use this for advertising and we do not link it to your app account.</p>
-  <p><strong>We ask for your consent before turning it on.</strong> On your first visit you'll see a notice with the option to accept or decline. If you decline, or make no choice, no analytics script loads. You can change your choice by clearing this site's data in your browser, which brings the notice back.</p>
-  <p><strong>Android waitlist.</strong> Respira is not on Android yet. If you visit from an Android phone, you can leave your email so we can tell you when it is. We store only that email, the page's language, the page you signed up from, the date, and the version of the consent text you agreed to. We use it for one thing only: to email you <strong>once</strong>, on the day Respira comes to Android. We do not use it for advertising or any other message, we do not share it, and we do not link it to any app account. The legal basis is your consent, which you can withdraw at any time by writing to <a href="mailto:respiraapp.info@gmail.com">respiraapp.info@gmail.com</a>; we will delete your email. It is stored on Supabase (EU), in a table separate from app accounts, with no public access.</p>
-
-  <h2>4. Third-party services</h2>
+  <p><strong>In short:</strong></p>
   <ul>
-    <li><strong>Supabase</strong> (storage and authentication): Your account and diary data are stored on AWS servers in the European Union. <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase privacy policy</a>.</li>
-    <li><strong>RevenueCat</strong> (subscription management): Processes your user identifier and transaction data to manage the Respira Pro subscription. Stores no payment details. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat privacy policy</a>.</li>
-    <li><strong>Unity LevelPlay</strong> (advertising): Serves non-personalized ads in the free version. LevelPlay mediates several advertising networks and processes what is needed to serve the ads. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity privacy policy</a>.</li>
-    <li><strong>Expo</strong> (push notifications): When you enable notifications, the Expo service processes your device token and the contents of the alerts (pollen levels, trip reminders) to deliver them. <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo privacy policy</a>.</li>
-    <li><strong>PostHog Cloud EU</strong> (usage analytics, error reports and surveys): In the app, processes pseudonymised interaction events, technical crash reports and any answers you submit to in-app surveys, only if you gave consent, plus the aggregate daily totals described in section 1. On the website, processes page views and their referrer (see section 3), only if you gave consent. Data is stored on servers in the European Union under the GDPR. It is not used for advertising and is not shared with third parties for marketing. <a href="https://posthog.com/privacy" target="_blank" rel="noopener">PostHog privacy policy</a>.</li>
-    <li><strong>Open-Meteo</strong> (environmental data): Receives geographic coordinates to provide pollen and air quality data. Receives no personal data.</li>
-    <li><strong>Google Pollen API</strong> (pollen data in Japan, the United States, Australia, New Zealand, Argentina and Chile): Receives only approximate geographic coordinates in order to return pollen levels for that area. Coordinates are rounded to a cell of roughly 39 &times; 20 km before being sent, and the request is made by our server, not by your device: Google does not receive your identifier, your IP address or any account data. It is used only for locations in Japan, the United States, Australia, New Zealand, Argentina and Chile, where the European model has no coverage. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google privacy policy</a>.</li>
+    <li>Your allergies, your medication and your diary are health data. We only keep them in your account if you give us permission. If you say no, they stay on your phone.</li>
+    <li>We never use them for advertising and never sell them.</li>
+    <li>Analytics is optional and contains no health data.</li>
+    <li>You can change your mind or delete everything from the Profile tab.</li>
   </ul>
 
-  <h2>5. How we use your information</h2>
-  <p>To show you pollen levels and air quality for your locations, to send the alerts you have configured, to keep your diary in sync across your devices, to produce the report you can export for your allergist, to manage your subscription, and to understand how the app is used so we can improve it.</p>
-  <p>We do not sell your personal information, and we do not share it for cross-context behavioural advertising.</p>
+  <h2>1. Who is responsible for your data</h2>
+  <p>
+    <strong>Controller:</strong> <mark class="pending">[PENDING: full name or company name]</mark><br>
+    <strong>Spanish tax ID (NIF):</strong> <mark class="pending">[PENDING: NIF]</mark><br>
+    <strong>Address:</strong> <mark class="pending">[PENDING: address]</mark><br>
+    <strong>Email:</strong> <a href="mailto:respiraapp.info@gmail.com">respiraapp.info@gmail.com</a>
+  </p>
+  <p>This policy covers the Respira app and the website respiraapp.fit.</p>
 
-  <h2>6. Storage and security</h2>
-  <p>Your data is stored securely on Supabase (Amazon Web Services infrastructure in the EU). Access is protected by authentication and row-level security policies, so one account cannot read another's data. Your diary never leaves your account.</p>
-
-  <h2>7. External data sources</h2>
-  <p>Pollen and air quality data come from:</p>
+  <h2 id="health">2. Your health data</h2>
+  <p>We treat the following as health data:</p>
   <ul>
-    <li><strong>Open-Meteo Air Quality API</strong> (open data, CC BY 4.0), based on the Copernicus CAMS model, for Europe</li>
-    <li><strong>Google Pollen API</strong> for locations in Japan, the United States, Australia, New Zealand, Argentina and Chile, where the European model has no coverage</li>
-    <li><strong>Spanish Aerobiology Network (REA)</strong> for monitoring stations in Spain</li>
-    <li><strong>POLLnet</strong> (ISPRA/SNPA) for monitoring stations in Italy</li>
-    <li><strong>Deutscher Wetterdienst (DWD)</strong> for regional pollen data in Germany</li>
-    <li><strong>Ministry of the Environment of Japan</strong>, pollen count survey, for measured counts at monitoring sites in Japan (our server downloads the published files)</li>
+    <li>the pollens you tell us you are allergic to;</li>
+    <li>your usual medication, including any you type in yourself;</li>
+    <li>your diary: symptoms, how strong they are, medication taken and notes;</li>
+    <li>the levels you choose for your alerts, because they show which pollen affects you.</li>
   </ul>
-  <p>We do not send your personal data to these services. We send geographic coordinates only.</p>
+  <p><strong>We ask for your permission before keeping them in your account.</strong> If you accept, we keep them on servers in the European Union for three things:</p>
+  <ul>
+    <li>to get them back when you change phones and sign in to your account;</li>
+    <li>to alert you when one of your pollens reaches the level you choose (Respira Pro);</li>
+    <li>to tell you when your season starts, once a year at most.</li>
+  </ul>
+  <p><strong>If you say no, they stay on your phone only.</strong> You can still use the app, the diary and the PDF report (Pro), which is created on the phone itself. You won't get those two alerts, not even with Pro. If you lose the phone or delete the app, we can't recover that data.</p>
+  <p><strong>You can change your answer at any time</strong> under Profile &rarr; About Respira &rarr; "Your health data". When you withdraw permission, we copy the data to your phone and delete it from our database. If there is no connection at that moment, we try again the next time you open the app. Withdrawing does not affect what was done with your permission before.</p>
+  <p>We record your answer, its date and the version of the text you saw, so that we can show we asked you.</p>
+  <p><strong>If you already used Respira:</strong> before version 2.6.0, this data was kept in your account when you entered it. When you update, we ask for this permission. Until you answer, we send no new health data and we delete none of what was already there.</p>
 
-  <h2>8. Your rights</h2>
-  <p>Wherever you live, you can access, correct, export and delete your data from within the app, and you can delete your account entirely at <a href="/en/delete-account">respiraapp.fit/en/delete-account</a>.</p>
-  <p><strong>If you are in the European Economic Area or the United Kingdom</strong>, the GDPR gives you the rights of access, rectification, erasure, portability, restriction and objection, and the right to lodge a complaint with your national data protection authority. In Spain that is the <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Espa&ntilde;ola de Protecci&oacute;n de Datos</a>.</p>
-  <p><strong>If you are in Japan</strong>, the <a href="/ja/privacy" hreflang="ja-JP">Japanese version of this policy</a> also sets out what Japan's Act on the Protection of Personal Information requires: purposes of use, handling outside Japan, security measures and how to request disclosure.</p>
+  <h2>3. Other data we process</h2>
+  <p><strong>Account:</strong> You can use Respira without signing up. The first time you open it we create a random internal identifier, without your name or email. If you decide to create an account, we store your name, your email and your password (encrypted). If you sign in with Google or Apple, they send us your name and email.</p>
+  <p><strong>Location:</strong> The city you choose, or your GPS location if you allow it, with its coordinates. Also the places you save, such as "Home" or "Work". We do not track your location in the background.</p>
+  <p><strong>Trips:</strong> The destination and dates of the trips you plan. You can delete them at any time.</p>
+  <p><strong>Notifications:</strong> If you turn them on, we store the technical identifier needed to send them (a token) and your preferences. Medication reminders are scheduled by your own phone.</p>
+  <p><strong>Purchases:</strong> If you buy Respira Pro, Apple processes the payment. We receive which plan you have and its status, not your card details.</p>
+  <p><strong>App usage (analytics):</strong> Only if you accept, we collect which screens you open and which actions you take, linked to an internal identifier. This data is pseudonymous, not anonymous. It does not include your symptoms, your medication, your allergies or the contents of your diary, not even how many there are. You can change this under Profile &rarr; About Respira &rarr; "Share usage data". We store your answer so that we can respect it.</p>
+  <p><strong>Error reports:</strong> Only if you accepted analytics. They include the type of failure, where in the code it happened, the phone model, and the system and app versions.</p>
+  <p><strong>Surveys:</strong> We sometimes show a short question, for example when you close the Pro screen. Answering is voluntary. Please do not write personal or health information in it.</p>
+  <p><strong>Counts that identify no one:</strong> We send our analytics provider daily totals, such as how many diary entries were written, and one event for each account created, with the country and the sign-up method. They do not carry your name, your email, your identifier or the contents of your diary.</p>
+  <p><strong>Messages:</strong> If you write to us, we use your email and what you tell us to reply.</p>
 
-  <h2>9. Your California privacy rights</h2>
-  <p>This section applies if you are a California resident, under the California Consumer Privacy Act as amended by the CPRA.</p>
-  <p><strong>Categories of personal information we collect:</strong> identifiers (name, email, an internal user identifier, a push notification token); commercial information (your subscription status); internet activity (which screens you open in the app); approximate geolocation (the city or coordinates you choose &mdash; we do not collect precise background location); and health information you choose to enter in your diary.</p>
-  <p><strong>Why we collect it:</strong> to provide the features described in section 5. We do not use it for any purpose that is incompatible with those.</p>
-  <p><strong>We do not sell or share your personal information.</strong> We do not sell personal information as "sale" is defined by the CCPA, and we do not share it for cross-context behavioural advertising. Because of that, no "Do Not Sell or Share My Personal Information" link is required &mdash; there is nothing to opt out of. The advertising SDK is instructed not to sell or share your data before it is initialised, on every launch, for every user.</p>
-  <p><strong>Sensitive personal information:</strong> your diary may contain health information, which California treats as sensitive. We use it only to provide the diary and the report you export yourself. We do not use or disclose it to infer characteristics about you, and it is never sent to our analytics provider.</p>
-  <p><strong>Your rights:</strong> to know what we collect and why, to delete it, to correct it, to obtain a portable copy, and not to be discriminated against for exercising any of these. To exercise them, email <a href="mailto:respiraapp.info@gmail.com">respiraapp.info@gmail.com</a> or use the deletion page linked above. We will verify your request through the email address on your account.</p>
+  <h2>4. Why we use it, and our legal basis</h2>
+  <ul>
+    <li><strong>Keeping your health data in your account and alerting you with it:</strong> your explicit consent (GDPR articles 6(1)(a) and 9(2)(a)).</li>
+    <li><strong>Giving you the service you ask for</strong> (levels for your area, account, places, trips, the notifications you turn on and Respira Pro): performance of the contract (article 6(1)(b)).</li>
+    <li><strong>Analytics, error reports and surveys:</strong> your consent (article 6(1)(a)).</li>
+    <li><strong>Showing non-personalized ads in the free version:</strong> our legitimate interest in funding it (article 6(1)(f)).</li>
+    <li><strong>Counts that identify no one, keeping the service secure and answering your messages:</strong> our legitimate interest in running Respira and helping you (article 6(1)(f)).</li>
+    <li><strong>Keeping proof of your consent:</strong> our legal obligation to be able to demonstrate it (articles 6(1)(c) and 7(1)).</li>
+    <li><strong>Android waitlist:</strong> your consent (article 6(1)(a)).</li>
+  </ul>
+  <p>Without a location we cannot show you the pollen in your area. Everything else is voluntary. We make no automated decisions that have legal effects for you or affect you in a similar way.</p>
 
-  <h2>10. Data retention</h2>
-  <p>We keep your data for as long as your account exists. When you delete your account, your account data and diary are deleted from our servers. Pseudonymised analytics events are retained by our analytics provider under its own retention schedule and are not linked to your identity once the account is gone.</p>
-  <p>Android waitlist emails are deleted after the launch notice is sent, or 12 months after you signed up if Respira has not come to Android by then, whichever comes first.</p>
+  <h2>5. Advertising</h2>
+  <p>The free version shows a banner on Home and on the Map through <strong>Unity LevelPlay</strong>. Respira Pro has no ads.</p>
+  <p><strong>The ads are not personalized.</strong> On every launch, before turning on the advertising system, we instruct it not to use your data to personalize ads and not to sell or share it. If we cannot give it those instructions, we do not turn it on and there are no ads. To show an ad, Unity and its networks receive technical data such as your IP address and device data. We never send them your allergies, your medication or your diary.</p>
+  <p><strong>Apple's tracking permission:</strong> In the free version, iOS may ask whether you allow tracking. Your answer does not change which ads you see.</p>
 
-  <h2>11. Children</h2>
-  <p>Respira is not directed to children. We do not knowingly collect data from children under 13 in the United States, or under 16 in the European Economic Area. If you believe a child has provided us with personal information, contact us and we will delete it.</p>
+  <h2>6. Who else receives data</h2>
+  <p>We work with these providers. Each one receives only what it needs for its job:</p>
+  <ul>
+    <li><strong>Supabase</strong> (database and accounts): stores your account, your places, your trips and, if you gave permission, your health data. The database is in Paris, in the European Union. <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase privacy policy</a>.</li>
+    <li><strong>Expo</strong> (sending notifications): receives your phone's token and the text of the alert. That text can name a pollen and a city, so it can suggest what you are allergic to. <strong>Apple</strong> then delivers it to your iPhone. <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo privacy policy</a>.</li>
+    <li><strong>RevenueCat</strong> (subscriptions): receives your internal identifier and the transaction data, not your card details. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat privacy policy</a>.</li>
+    <li><strong>PostHog</strong> (analytics, errors and surveys): only if you gave consent, plus the counts that identify no one described in section 3. The data is stored in the European Union. <a href="https://posthog.com/privacy" target="_blank" rel="noopener">PostHog privacy policy</a>.</li>
+    <li><strong>Unity LevelPlay</strong> (ads in the free version): see section 5. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity privacy policy</a>.</li>
+    <li><strong>Open-Meteo</strong> (forecast and city search): your phone contacts it directly, so it receives your IP address, the coordinates of the place and what you type in the search box. It does not receive your identifier, your email or your allergies. Its terms say it deletes its logs after 90 days. <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo terms and privacy</a>.</li>
+    <li><strong>Apple</strong> (payments, maps and the name of your city): iOS turns coordinates into a place name and shows the map. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple privacy policy</a>.</li>
+    <li><strong>GitHub</strong> (hosting of respiraapp.fit): logs the IP address of website visitors, for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>.</li>
+  </ul>
+  <p><strong>Google Pollen API</strong> gives us pollen levels for Japan, the United States, Australia, New Zealand, Argentina and Chile. Our server makes the request with approximate coordinates, rounded to a cell of about 39 &times; 20 km. Google does not receive your identifier, your IP address or any account data.</p>
+  <p>We do not sell your personal data and we do not share it for advertising based on your activity in other services. We would only hand it to an authority if the law requires us to.</p>
 
-  <h2>12. Changes to this policy</h2>
-  <p>We may update this policy from time to time. We will notify you of significant changes through the app.</p>
+  <h2>7. Data outside the European Union</h2>
+  <p>Some providers process data outside the European Union, with these safeguards:</p>
+  <ul>
+    <li><strong>United States:</strong> RevenueCat applies the European Commission's Standard Contractual Clauses. Expo has joined the EU-U.S. Data Privacy Framework. PostHog stores the data in the European Union but is a U.S. company: it has joined that framework and also applies the clauses.</li>
+    <li><strong>Unity:</strong> applies the Standard Contractual Clauses when it sends data to countries without an adequacy decision.</li>
+    <li><strong>Supabase:</strong> keeps the database in the European Union and applies the Standard Contractual Clauses if it accesses it from another country.</li>
+    <li><strong>Switzerland:</strong> Open-Meteo is a Swiss company. The European Commission recognises that Switzerland protects data adequately.</li>
+  </ul>
+  <p>You can ask us for more information about these safeguards by email.</p>
 
-  <h2>13. Contact</h2>
-  <p>If you have questions about this privacy policy, contact us at:</p>
-  <p><strong>Email:</strong> <a href="mailto:respiraapp.info@gmail.com">respiraapp.info@gmail.com</a></p>
+  <h2>8. Website (respiraapp.fit)</h2>
+  <p>We use <strong>PostHog Cloud EU</strong> to see how many visits each page gets and where they come from. It collects the page visited, the referring page and technical browser data. We do not use it for advertising and we do not link it to your app account.</p>
+  <p><strong>It only turns on if you accept.</strong> If you decline the notice, or do not answer, no analytics script loads. To change your choice, clear this site's data in your browser and the notice will come back.</p>
+  <p><strong>Android waitlist:</strong> If you leave us your email, we will write to you <strong>once</strong>, on the day Respira comes to Android. We store the email, the language and the page you signed up from, the date and the version of the text you agreed to. It is kept on Supabase, in a table separate from app accounts. To unsubscribe, write to us and we will delete it.</p>
+
+  <h2>9. How long we keep your data</h2>
+  <ul>
+    <li><strong>Your account and what you keep in it:</strong> until you delete them. Today we do not delete unused accounts automatically.</li>
+    <li><strong>If you delete your account or your data:</strong> they are deleted from our database immediately. Any technical records left with your internal identifier, such as the events of your subscription, are deleted within 30 days.</li>
+    <li><strong>Proof of your consent:</strong> for as long as your account exists.</li>
+    <li><strong>Subscriptions:</strong> Apple and RevenueCat keep your purchase history under their own policies. If you want us to ask RevenueCat to delete yours, write to us.</li>
+    <li><strong>Analytics:</strong> PostHog keeps it for the period set by its service.</li>
+    <li><strong>Android waitlist:</strong> until we send you the notice or, at most, 12 months after you signed up.</li>
+  </ul>
+  <p><strong>Before you uninstall:</strong> uninstalling Respira does not delete what is already in our database. If you have not created an account, use "Delete my data" in Profile first: without an email we have no way of knowing which data is yours.</p>
+
+  <h2>10. Security</h2>
+  <ul>
+    <li>Data travels encrypted (HTTPS).</li>
+    <li>The database prevents one account from reading another's data.</li>
+    <li>Your session is kept in your phone's secure storage.</li>
+    <li>The person responsible for Respira can access the database to run the service, solve problems and handle your requests.</li>
+  </ul>
+  <p>Anything that stays on your phone depends on the protection of the phone itself. We recommend using a passcode.</p>
+
+  <h2>11. Your rights</h2>
+  <p>Wherever you live, you can ask us at any time for:</p>
+  <ul>
+    <li><strong>Access:</strong> to know which of your data we hold and get a copy.</li>
+    <li><strong>Rectification:</strong> to correct anything that is wrong.</li>
+    <li><strong>Erasure:</strong> to delete it. You can also do it yourself in Profile or by following the steps at <a href="/en/delete-account">respiraapp.fit/en/delete-account</a>.</li>
+    <li><strong>Restriction:</strong> to stop using it while a question or complaint is resolved.</li>
+    <li><strong>Objection:</strong> to stop using it where we rely on our legitimate interest.</li>
+    <li><strong>Portability:</strong> to receive it in a format you can take to another service.</li>
+    <li><strong>Withdrawing your consent:</strong> for health data and for analytics, under Profile &rarr; About Respira.</li>
+  </ul>
+  <p>Write to <a href="mailto:respiraapp.info@gmail.com">respiraapp.info@gmail.com</a> from the email on your account. It is free and we will reply within one month. If the request is complex, the law allows two more months, and we would tell you.</p>
+  <p>If you think we have not handled your data properly, you can complain to the data protection authority in your country. In Spain that is the <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Espa&ntilde;ola de Protecci&oacute;n de Datos</a>, and in the United Kingdom the <a href="https://ico.org.uk" target="_blank" rel="noopener">Information Commissioner's Office</a>.</p>
+  <p><strong>If you are in Japan</strong>, the <a href="/ja/privacy" hreflang="ja-JP">Japanese version of this policy</a> also sets out what Japanese law requires.</p>
+
+  <h2>12. If you live in California</h2>
+  <p>This section applies under the California Consumer Privacy Act (CCPA) as amended by the CPRA.</p>
+  <p><strong>Categories we collect:</strong> identifiers (name, email, internal identifier, notification token and IP address); commercial information (your subscription status); activity in the app, if you accept it; geolocation (the city or coordinates you choose, or your GPS location if you allow it); and health information, if you give us permission to keep it in your account.</p>
+  <p><strong>Why:</strong> for the purposes in section 4 and none that is incompatible with them.</p>
+  <p><strong>We do not sell or share your personal information</strong>, as the CCPA defines those terms.</p>
+  <p><strong>Sensitive information:</strong> we use your health information only for what section 2 explains. We do not use it to infer characteristics about you and we do not send it to our analytics provider.</p>
+  <p><strong>Your rights:</strong> to know what we collect and why, to delete it, to correct it, to get a portable copy, and not to be discriminated against for using them. Write to <a href="mailto:respiraapp.info@gmail.com">respiraapp.info@gmail.com</a>. We will verify the request through the email on your account.</p>
+
+  <h2>13. Children</h2>
+  <p>Respira is not directed to children. We do not knowingly collect data from children under 16 in the European Economic Area or under 13 in the United States. If you believe a child has given us data, write to us and we will delete it.</p>
+
+  <h2>14. Where the pollen data comes from</h2>
+  <ul>
+    <li><strong>Europe:</strong> the Copernicus CAMS model, through Open-Meteo's Air Quality API (CC BY 4.0 licence).</li>
+    <li><strong>Japan, the United States, Australia, New Zealand, Argentina and Chile:</strong> Google Pollen API.</li>
+    <li><strong>Spain:</strong> also stations of the Spanish Aerobiology Network (REA).</li>
+    <li><strong>Italy:</strong> also POLLnet stations (ISPRA/SNPA).</li>
+    <li><strong>Germany:</strong> also regional data from the Deutscher Wetterdienst (DWD).</li>
+    <li><strong>Japan:</strong> also the pollen count of the Ministry of the Environment.</li>
+  </ul>
+  <p>Our server downloads the data from the station networks. We send them none of your data.</p>
+
+  <h2>15. Changes to this policy</h2>
+  <p>If we make an important change, we will tell you in the app. If what we use your health data for changes, we will ask for your permission again.</p>
 </main>
 
   <a href="/en/" class="back-link">&larr; Back to respiraapp.fit</a>
